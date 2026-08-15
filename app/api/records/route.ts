@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import { z } from "zod";
+import type { Prisma } from "@/generated/prisma/client";
 
 const recordSchema = z.object({
   timestamp: z.string(),
@@ -25,7 +26,7 @@ export async function GET(req: Request) {
 
     const { prisma } = await import("@/lib/prisma");
 
-    const where: Record<string, unknown> = { userId: session.user.id };
+    const where: Prisma.RecordWhereInput = { userId: session.user.id };
 
     if (startDate || endDate) {
       const start = startDate ? new Date(startDate) : new Date("1970-01-01");
@@ -37,7 +38,7 @@ export async function GET(req: Request) {
     }
 
     const records = await prisma.record.findMany({
-      where: where as any,
+      where,
       orderBy: { timestamp: "desc" },
     });
 

@@ -38,8 +38,14 @@ export default function DashboardPage() {
   const [isEditing, setIsEditing] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [error, setError] = useState("");
-  const [tsDate, setTsDate] = useState("");
-  const [tsTime, setTsTime] = useState("");
+  const [tsDate, setTsDate] = useState(() => {
+    const now = new Date();
+    return `${String(now.getDate()).padStart(2, "0")}/${String(now.getMonth() + 1).padStart(2, "0")}/${now.getFullYear()}`;
+  });
+  const [tsTime, setTsTime] = useState(() => {
+    const now = new Date();
+    return `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+  });
   const [teDate, setTeDate] = useState("");
   const [teTime, setTeTime] = useState("");
   const [recordFilterDate, setRecordFilterDate] = useState(() => {
@@ -118,12 +124,6 @@ export default function DashboardPage() {
   useEffect(() => {
     if (teDate && teTime) setValue("timestampEnd", `${toYyyyMmDd(teDate)}T${teTime}`);
   }, [teDate, teTime, setValue]);
-
-  useEffect(() => {
-    const [d, t] = getLocalDateTimeString().split("T");
-    setTsDate(toDdMmYyyy(d));
-    setTsTime(t);
-  }, []);
 
   useEffect(() => {
     if (status === "unauthenticated") {

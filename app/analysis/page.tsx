@@ -316,7 +316,7 @@ export default function AnalysisPage() {
             })()
           ) : (
             (() => {
-              const { start, end } = getViewRange("month");
+              const { start } = getViewRange("month");
               return (
                 <div className="flex flex-wrap items-center gap-2">
                   <button

@@ -38,13 +38,6 @@ export function DatePicker({ value, onChange }: { value: string; onChange: (val:
   const [viewYear, setViewYear] = useState(parsed?.getFullYear() ?? new Date().getFullYear());
   const [viewMonth, setViewMonth] = useState(parsed?.getMonth() ?? new Date().getMonth());
 
-  useEffect(() => {
-    if (parsed) {
-      setViewYear(parsed.getFullYear());
-      setViewMonth(parsed.getMonth());
-    }
-  }, [value]);
-
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -101,7 +94,16 @@ export function DatePicker({ value, onChange }: { value: string; onChange: (val:
       />
       <button
         type="button"
-        onClick={() => setOpen(!open)}
+        onClick={() => {
+          if (!open) {
+            const p = parseDdMmYyyy(value);
+            if (p) {
+              setViewYear(p.getFullYear());
+              setViewMonth(p.getMonth());
+            }
+          }
+          setOpen(!open);
+        }}
         className="w-[68px] flex items-center justify-center py-2 rounded-lg font-normal"
         style={{ backgroundColor: "#000000", color: "#ffffff" }}
       >
